@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trusted Emergency Contacts - SafeZone AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/security.js"></script>
+</head>
+<body class="bg-light">
+
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
+        <span class="navbar-brand-badge"><i class="bi bi-shield-check"></i></span>
+        <span class="text-dark">Safe<span class="text-primary">Zone</span> AI</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#contactsNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="contactsNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house-door me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/map"><i class="bi bi-map me-1"></i>Safety Map</a></li>
+          <li class="nav-item"><a class="nav-link" href="/safelane"><i class="bi bi-signpost-split me-1"></i>SafeLane</a></li>
+          <li class="nav-item"><a class="nav-link" href="/report"><i class="bi bi-flag me-1"></i>Report Incident</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/contacts"><i class="bi bi-people me-1"></i>Trusted Contacts</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sos btn-sm px-3" onclick="triggerEmergencySOS()">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i> SOS
+          </button>
+          <ul class="navbar-nav align-items-center" id="navAuthContainer">
+            <!-- auth.js -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    
+    <div class="row align-items-center mb-4 g-2">
+      <div class="col-md-7">
+        <h2 class="fw-bold mb-0">Trusted Contacts Circle</h2>
+        <p class="text-muted small mb-0">These individuals will receive your emergency GPS location coordinates whenever you trigger SOS.</p>
+      </div>
+      <div class="col-md-5 text-md-end">
+        <button class="btn btn-primary px-3 py-2 rounded-pill fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#addContactModal">
+          <i class="bi bi-person-plus-fill me-1"></i> Add Trusted Contact
+        </button>
+      </div>
+    </div>
+
+    <!-- Alert Message Container -->
+    <div id="contactAlert" class="alert d-none small"></div>
+
+    <!-- Contacts Grid -->
+    <div class="row g-3" id="contactsGrid">
+      <div class="col-12 text-center py-5 text-muted">
+        <div class="spinner-border spinner-border-sm text-primary" role="status"></div> Loading contacts...
+      </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="disclaimer-card mt-4">
+      <div class="d-flex gap-2">
+        <i class="bi bi-shield-lock-fill text-primary fs-5 mt-1"></i>
+        <div class="small text-muted">
+          <strong>Privacy & Security Guarantee:</strong> Trusted contact information is stored strictly for your emergency safety dispatches. We do not sell or share contact details with third parties. During an emergency SOS, automated emails and SMS dispatch logs with Google Maps links are routed exclusively to these designated contacts.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Add Contact Modal -->
+  <div class="modal fade" id="addContactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-person-plus text-primary me-2"></i>Add Trusted Contact</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="addContactForm">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label for="contactName" class="form-label small fw-semibold">Full Name</label>
+              <input type="text" id="contactName" class="form-control" placeholder="Priya Sharma" required>
+            </div>
+            <div class="mb-3">
+              <label for="contactDetail" class="form-label small fw-semibold">Phone Number or Email</label>
+              <input type="text" id="contactDetail" class="form-control" placeholder="+91 98765 43210 or email@domain.com" required>
+              <small class="text-muted" style="font-size: 0.75rem;">Used for emergency SMS or Email dispatch.</small>
+            </div>
+            <div class="mb-3">
+              <label for="contactRel" class="form-label small fw-semibold">Relationship</label>
+              <select id="contactRel" class="form-select" required>
+                <option value="Sister">Sister</option>
+                <option value="Mother">Mother</option>
+                <option value="Father">Father</option>
+                <option value="Brother">Brother</option>
+                <option value="Spouse / Partner">Spouse / Partner</option>
+                <option value="Friend">Friend</option>
+                <option value="Guardian">Guardian</option>
+                <option value="Colleague">Colleague</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary px-3">Save Contact</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Emergency SOS Button -->
+  <button id="globalSosBtn" class="btn btn-sos btn-sos-floating" onclick="triggerEmergencySOS()" title="Trigger Emergency SOS Alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/contacts.js"></script>
+</body>
+</html>

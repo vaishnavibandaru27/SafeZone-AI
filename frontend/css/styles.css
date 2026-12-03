@@ -1,0 +1,653 @@
+/* ==========================================================================
+   SafeZone AI — Clean & Modern Streamlined Design System
+   Simple, Intuitive, Accessible & Refined
+   ========================================================================== */
+
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-light: rgba(99, 102, 241, 0.12);
+  
+  --secondary: #ec4899;
+  --accent-cyan: #06b6d4;
+
+  --risk-low: #10b981;
+  --risk-low-bg: rgba(16, 185, 129, 0.12);
+  --risk-low-border: rgba(16, 185, 129, 0.3);
+
+  --risk-medium: #f59e0b;
+  --risk-medium-bg: rgba(245, 158, 11, 0.12);
+  --risk-medium-border: rgba(245, 158, 11, 0.3);
+
+  --risk-high: #f43f5e;
+  --risk-high-bg: rgba(244, 63, 94, 0.14);
+  --risk-high-border: rgba(244, 63, 94, 0.35);
+
+  --bg-body: #0b0f19;
+  --bg-surface: #111827;
+  --bg-card: #141e33;
+  --bg-card-hover: #192540;
+  
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-highlight: rgba(99, 102, 241, 0.4);
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.bg-light {
+  background-color: var(--bg-body) !important;
+  color: var(--text-main) !important;
+}
+
+.text-dark {
+  color: #f8fafc !important;
+}
+
+.bg-white, .bg-light {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main) !important;
+}
+
+/* -------------------------------------------------------------
+   Top Navigation
+   ------------------------------------------------------------- */
+.navbar-custom {
+  background: rgba(17, 24, 39, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+  padding: 0.75rem 0;
+}
+
+.navbar-brand-badge {
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  margin-right: 10px;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 0.4rem 0.62rem !important;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-sos {
+  white-space: nowrap;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #ffffff !important;
+  background-color: var(--primary-light);
+}
+
+/* -------------------------------------------------------------
+   Clean Header / Hero Banner
+   ------------------------------------------------------------- */
+.unified-hero {
+  background: linear-gradient(180deg, #111827 0%, #0d1322 100%);
+  color: white;
+  padding: 2.25rem 0 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 600px;
+}
+
+/* -------------------------------------------------------------
+   Cards
+   ------------------------------------------------------------- */
+.card-custom {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-custom:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.metric-subcard {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.75rem 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.metric-subcard:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-highlight);
+}
+
+/* Quick Action Feature Cards */
+.feature-jump-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.15rem;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-main);
+  display: block;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feature-jump-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.feature-jump-card .icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+/* All Pages Feature Hub Pill */
+.feature-hub-pill {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
+}
+
+.feature-hub-pill:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.feature-hub-pill i {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.feature-hub-pill strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.feature-hub-pill small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+/* -------------------------------------------------------------
+   Circular Risk Gauge
+   ------------------------------------------------------------- */
+.risk-meter-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.circular-gauge {
+  position: relative;
+  width: 170px;
+  height: 170px;
+}
+
+.circular-gauge svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 12;
+}
+
+.gauge-progress {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 471.24;
+  stroke-dashoffset: 471.24;
+  transition: stroke-dashoffset 0.8s ease-in-out, stroke 0.4s ease;
+}
+
+.gauge-text-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-score {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.gauge-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* -------------------------------------------------------------
+   Risk Level Badges (Simple & Clear)
+   ------------------------------------------------------------- */
+.badge-risk-low {
+  background-color: var(--risk-low-bg);
+  color: var(--risk-low);
+  border: 1px solid var(--risk-low-border);
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-risk-medium {
+  background-color: var(--risk-medium-bg);
+  color: #f59e0b;
+  border: 1px solid var(--risk-medium-border);
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-risk-high {
+  background-color: var(--risk-high-bg);
+  color: #f43f5e;
+  border: 1px solid var(--risk-high-border);
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* -------------------------------------------------------------
+   Emergency SOS Buttons
+   ------------------------------------------------------------- */
+.btn-sos {
+  background: #e11d48;
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  border: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-sos:hover {
+  background: #be123c;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-sos-floating {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1050;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 18px rgba(225, 29, 72, 0.45);
+  animation: pulse-sos 2.5s infinite;
+}
+
+@keyframes pulse-sos {
+  0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.6); }
+  70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+}
+
+/* -------------------------------------------------------------
+   Map & Geospatial Styling
+   ------------------------------------------------------------- */
+#mainSafetyMap, #safetyMap, #reportMiniMap {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #090e1a !important;
+}
+
+#safetyMap {
+  height: 520px;
+  min-height: 480px;
+}
+
+.leaflet-tile {
+  filter: invert(100%) hue-rotate(180deg) brightness(85%) contrast(120%) saturate(30%) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #111827 !important;
+  color: #f8fafc !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4) !important;
+}
+
+.leaflet-popup-tip {
+  background: #111827 !important;
+}
+
+.user-marker-pulse {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  background: #06b6d4;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+}
+
+.user-marker-pulse::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #06b6d4;
+  animation: radar-wave 2s infinite ease-out;
+}
+
+@keyframes radar-wave {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.safe-route-glow {
+  filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.8));
+}
+
+.legend-color-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+/* -------------------------------------------------------------
+   Form Controls & Buttons
+   ------------------------------------------------------------- */
+.form-control, .form-select {
+  background-color: #0f172a !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: #f8fafc !important;
+  border-radius: 8px;
+  padding: 0.55rem 0.85rem;
+}
+
+.form-select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  background-size: 14px 10px !important;
+  padding-right: 2.25rem !important;
+}
+
+.map-legend {
+  bottom: 24px !important;
+  right: 8px !important;
+  margin: 0 !important;
+  max-width: 210px;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.form-control::placeholder {
+  color: #64748b;
+}
+
+/* Hotspot Quick Chips */
+.hotspot-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  user-select: none;
+}
+
+.hotspot-chip:hover {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: var(--border-highlight);
+  color: #ffffff;
+}
+
+.hotspot-chip.active {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------
+   Clean Navigation Pills for Tabs
+   ------------------------------------------------------------- */
+.nav-pills-custom {
+  background: rgba(17, 24, 39, 0.6);
+  padding: 4px;
+  border-radius: 50px;
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+}
+
+.nav-pills-custom .nav-link {
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 0.5rem 1.15rem;
+  border-radius: 50px;
+  border: none;
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+}
+
+.nav-pills-custom .nav-link:hover {
+  color: #ffffff;
+}
+
+.nav-pills-custom .nav-link.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+/* -------------------------------------------------------------
+   Tables & Lists
+   ------------------------------------------------------------- */
+.table {
+  color: #cbd5e1 !important;
+  background-color: transparent !important;
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  color: #ffffff !important;
+}
+
+.table > :not(caption) > * > * {
+  border-bottom-color: var(--border-subtle) !important;
+  background-color: transparent !important;
+}
+
+.table thead th {
+  background-color: rgba(15, 23, 42, 0.7) !important;
+  color: var(--text-muted) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  padding: 0.65rem 0.75rem;
+}
+
+/* Safe Route Result Cards */
+.safe-route-card-safe {
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.safe-route-card-hazard {
+  background: rgba(244, 63, 94, 0.05);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.safe-haven-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.safe-haven-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-highlight);
+  transform: translateY(-2px);
+}
+
+/* Dropdowns & Modals */
+.dropdown-menu {
+  background-color: #111827 !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4) !important;
+}
+
+.dropdown-item {
+  color: var(--text-muted) !important;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.disclaimer-card {
+  background: rgba(17, 24, 39, 0.7);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  background: #090e1a;
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+/* ML Model Comparison - Text Visibility */
+#publicMLTable,
+#mlEvaluationTableBody {
+    --bs-table-color: #f8fafc;
+    --bs-table-hover-color: #ffffff;
+}
+
+#publicMLTable td,
+#mlEvaluationTableBody td {
+    color: #f8fafc !important;
+}

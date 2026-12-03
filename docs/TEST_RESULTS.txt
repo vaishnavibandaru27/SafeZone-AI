@@ -1,0 +1,39 @@
+Offline suite (actual execution)
+test_data_provenance (test_hardening_offline.OfflineHardeningTests.test_data_provenance) ... ok
+test_geometry_distance (test_hardening_offline.OfflineHardeningTests.test_geometry_distance) ... ok
+test_network_failure (test_hardening_offline.OfflineHardeningTests.test_network_failure) ... ok
+test_no_fake_havens (test_hardening_offline.OfflineHardeningTests.test_no_fake_havens) ... ok
+test_provider_missing (test_hardening_offline.OfflineHardeningTests.test_provider_missing) ... ok
+test_road_geometry (test_hardening_offline.OfflineHardeningTests.test_road_geometry) ... ok
+test_unknown_risk (test_hardening_offline.OfflineHardeningTests.test_unknown_risk) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.014s
+
+OK
+
+Legacy suite (actual attempt, prior to opt-in guard)
+E
+======================================================================
+ERROR: test_all (unittest.loader._FailedTest.test_all)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_all
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/work/my pro/tests/test_all.py", line 18, in <module>
+    from backend.app import create_app
+  File "/mnt/data/work/my pro/backend/app.py", line 13, in <module>
+    from flask import Flask, send_from_directory, jsonify, session, request, redirect
+ModuleNotFoundError: No module named 'flask'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+Python compileall and node --check: exit 0.

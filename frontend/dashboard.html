@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Dashboard - SafeZone AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/security.js"></script>
+</head>
+<body class="bg-light">
+
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
+        <span class="navbar-brand-badge"><i class="bi bi-shield-check"></i></span>
+        <span class="text-dark">Safe<span class="text-primary">Zone</span> AI</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#dashNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="dashNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house-door me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/map"><i class="bi bi-map me-1"></i>Safety Map</a></li>
+          <li class="nav-item"><a class="nav-link" href="/safelane"><i class="bi bi-signpost-split me-1"></i>SafeLane</a></li>
+          <li class="nav-item"><a class="nav-link" href="/report"><i class="bi bi-flag me-1"></i>Report Incident</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contacts"><i class="bi bi-people me-1"></i>Trusted Contacts</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sos btn-sm px-3" onclick="triggerEmergencySOS()">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i> SOS
+          </button>
+          <ul class="navbar-nav align-items-center" id="navAuthContainer">
+            <!-- Loaded by auth.js -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container py-4">
+    
+    <!-- Top Action Bar -->
+    <div class="row align-items-center mb-4 g-3">
+      <div class="col-md-7">
+        <h2 class="fw-bold mb-1">Safety Risk Assessment</h2>
+        <p class="text-muted small mb-0">Active spatiotemporal evaluation using machine learning and historical safety records.</p>
+      </div>
+      <div class="col-md-5 text-md-end">
+        <button id="btnCheckSafety" class="btn btn-primary px-4 py-2 rounded-pill fw-semibold shadow-sm" onclick="performSafetyCheck()">
+          <i class="bi bi-geo-alt-fill me-1"></i> Check My Safety
+        </button>
+      </div>
+    </div>
+
+    <!-- Active High Risk Warning Banner (Hidden by default, shown when HIGH) -->
+    <div id="highRiskWarning" class="alert alert-danger border-danger-subtle d-none shadow-sm mb-4 p-3 rounded-4" role="alert">
+      <div class="d-flex align-items-start gap-3">
+        <div class="p-2 bg-danger text-white rounded-circle fs-4">
+          <i class="bi bi-exclamation-octagon-fill"></i>
+        </div>
+        <div class="flex-grow-1">
+          <h5 class="alert-heading fw-bold mb-1">Elevated Potential Safety Risk Detected</h5>
+          <p class="mb-2 small" id="warningMessageText">Higher potential safety risk detected in this area based on available incident data and temporal factors.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="/map" class="btn btn-danger btn-sm rounded-pill fw-semibold"><i class="bi bi-map-fill me-1"></i>View Safety Map</a>
+            <a href="/contacts" class="btn btn-outline-danger btn-sm rounded-pill fw-semibold"><i class="bi bi-people-fill me-1"></i>Notify Contact</a>
+            <button class="btn btn-danger btn-sm rounded-pill fw-bold" onclick="triggerEmergencySOS()"><i class="bi bi-bell-fill me-1"></i>Trigger SOS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location & Testing Switcher Bar -->
+    <div class="card-custom p-3 mb-4">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-geo-fill text-primary fs-5"></i>
+            <div>
+              <span class="small text-muted d-block">Current Evaluated Coordinates (Chennai Study Region)</span>
+              <strong id="displayCoords" class="small text-dark">13.082700° N, 80.270700° E (Chennai Central)</strong>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2">
+            <label for="radiusRange" class="form-label small text-muted mb-0 text-nowrap">Radius: <strong id="radiusValueLabel" class="text-primary">5.0 km</strong></label>
+            <input type="range" class="form-range" id="radiusRange" min="1.0" max="15.0" step="0.5" value="5.0" oninput="updateRadius(this.value)">
+          </div>
+        </div>
+        <div class="col-lg-3 text-lg-end">
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+              <i class="bi bi-pin-map me-1"></i> Demo Locations
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm small" id="demoLocationsList">
+              <!-- Populated via JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Safety Card & Key Metrics Row -->
+    <div class="row g-4 mb-4">
+      
+      <!-- Circular Gauge / Main Status Card -->
+      <div class="col-lg-5">
+        <div class="card-custom h-100 p-4 text-center d-flex flex-column justify-content-between">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="text-uppercase fw-bold text-muted small letter-spacing-1">Your Safety Status</span>
+            <span id="riskLevelBadge" class="badge-risk-medium">CALCULATING</span>
+          </div>
+
+          <!-- Circular SVG Meter -->
+          <div class="risk-meter-container my-auto">
+            <div class="circular-gauge">
+              <svg viewBox="0 0 180 180">
+                <circle class="gauge-bg" cx="90" cy="90" r="75"></circle>
+                <circle id="gaugeProgressCircle" class="gauge-progress" cx="90" cy="90" r="75" stroke="#f59e0b"></circle>
+              </svg>
+              <div class="gauge-text-container">
+                <span id="gaugeScoreText" class="gauge-score">--</span>
+                <span class="gauge-label">Risk Score / 100</span>
+              </div>
+            </div>
+            <div id="riskLevelDescriptor" class="fw-bold mt-2 text-muted">Ready to evaluate</div>
+          </div>
+
+          <div class="border-top pt-3 text-start small text-muted">
+            <div class="d-flex justify-content-between mb-1">
+              <span>Timestamp:</span>
+              <strong id="evaluatedTime" class="text-dark">--:--:--</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span>Day / Night Factor:</span>
+              <span id="timePeriodBadge" class="badge bg-light text-dark">Daytime</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span>ML Algorithm:</span>
+              <span class="badge bg-secondary-subtle text-light">V2.2 Experimental MCDA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geospatial Breakdown & Recommendations -->
+      <div class="col-lg-7">
+        <div class="row g-3 h-100">
+          
+          <!-- Metric 1: Nearby Incidents -->
+          <div class="col-sm-6">
+            <div class="card-custom p-3 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="text-muted small fw-semibold">Nearby Incidents</span>
+                <div class="p-2 bg-light rounded text-primary"><i class="bi bi-collection-fill"></i></div>
+              </div>
+              <h3 id="statNearbyCount" class="fw-bold mb-1">--</h3>
+              <small class="text-muted" id="statDensityText">Density: -- / km²</small>
+            </div>
+          </div>
+
+          <!-- Metric 2: High Severity Incidents -->
+          <div class="col-sm-6">
+            <div class="card-custom p-3 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="text-muted small fw-semibold">High Severity (Lv 3+)</span>
+                <div class="p-2 bg-danger-subtle rounded text-danger"><i class="bi bi-shield-slash-fill"></i></div>
+              </div>
+              <h3 id="statHighSevCount" class="fw-bold mb-1 text-danger">--</h3>
+              <small class="text-muted">Assaults, Stalking, Snatching</small>
+            </div>
+          </div>
+
+          <!-- Metric 3: Nearest Incident Distance -->
+          <div class="col-sm-6">
+            <div class="card-custom p-3 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="text-muted small fw-semibold">Nearest Incident</span>
+                <div class="p-2 bg-warning-subtle rounded text-warning"><i class="bi bi-rulers"></i></div>
+              </div>
+              <h3 id="statNearestDist" class="fw-bold mb-1">--</h3>
+              <small class="text-muted">Calculated via Haversine</small>
+            </div>
+          </div>
+
+          <!-- Metric 4: Average Severity -->
+          <div class="col-sm-6">
+            <div class="card-custom p-3 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="text-muted small fw-semibold">Average Severity</span>
+                <div class="p-2 bg-info-subtle rounded text-info"><i class="bi bi-activity"></i></div>
+              </div>
+              <h3 id="statAvgSev" class="fw-bold mb-1">--</h3>
+              <small class="text-muted">Scale 1.0 (Low) to 4.0 (Critical)</small>
+            </div>
+          </div>
+
+          <!-- Actionable Guidance Card -->
+          <div class="col-12">
+            <div class="card-custom p-3">
+              <h6 class="fw-bold text-dark mb-2"><i class="bi bi-lightbulb-fill text-warning me-1"></i> Safety Recommendations:</h6>
+              <ul class="list-unstyled mb-0 small text-muted" id="recommendationsList">
+                <li class="mb-1"><i class="bi bi-check2 text-primary me-2"></i>Select "Check My Safety" or a demo location to compute contextual recommendations.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quick Action Cards Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <a href="/map" class="card-custom p-3 text-decoration-none d-flex align-items-center gap-3">
+          <div class="p-3 bg-primary-light text-primary rounded-3 fs-4"><i class="bi bi-map-fill"></i></div>
+          <div>
+            <h6 class="fw-bold text-dark mb-0">Safety Map</h6>
+            <small class="text-muted">Interactive Leaflet view</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a href="/report" class="card-custom p-3 text-decoration-none d-flex align-items-center gap-3">
+          <div class="p-3 bg-warning-subtle text-warning rounded-3 fs-4"><i class="bi bi-flag-fill"></i></div>
+          <div>
+            <h6 class="fw-bold text-dark mb-0">Report Incident</h6>
+            <small class="text-muted">Citizen reporting</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a href="/contacts" class="card-custom p-3 text-decoration-none d-flex align-items-center gap-3">
+          <div class="p-3 bg-success-subtle text-success rounded-3 fs-4"><i class="bi bi-people-fill"></i></div>
+          <div>
+            <h6 class="fw-bold text-dark mb-0">Trusted Contacts</h6>
+            <small class="text-muted">Manage notification circle</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <button class="card-custom p-3 text-decoration-none d-flex align-items-center gap-3 w-100 border-0 bg-white" onclick="triggerEmergencySOS()">
+          <div class="p-3 bg-danger text-white rounded-3 fs-4"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          <div class="text-start">
+            <h6 class="fw-bold text-danger mb-0">Emergency SOS</h6>
+            <small class="text-muted">Dispatch location alert</small>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Nearby Incidents Table Section -->
+    <div class="card-custom p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-clock-history me-1 text-primary"></i> Nearby Incidents in Active Vicinity</h5>
+        <a href="/map" class="btn btn-outline-primary btn-sm rounded-pill">View All on Interactive Map</a>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="table table-hover align-middle small mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Incident Type</th>
+              <th>Severity</th>
+              <th>Distance</th>
+              <th>Date / Time</th>
+              <th>Description / Landmark</th>
+            </tr>
+          </thead>
+          <tbody id="nearbyIncidentsTableBody">
+            <tr>
+              <td colspan="5" class="text-center py-4 text-muted">Click "Check My Safety" or choose a location above to load nearby incident details.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Regulatory & Methodological Disclaimer -->
+    <div class="disclaimer-card mb-4">
+      <div class="d-flex gap-2">
+        <i class="bi bi-info-circle text-muted mt-1"></i>
+        <div class="small text-muted">
+          <strong>Methodological Note:</strong> This application calculates potential risk estimates using historical open data, proximity matrices, and temporal features. The score is mapped to configurable application thresholds (0–39 Low, 40–69 Medium, 70–100 High). It is not a guaranteed prediction that a crime will occur.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Floating Emergency SOS Button -->
+  <button id="globalSosBtn" class="btn btn-sos btn-sos-floating" onclick="triggerEmergencySOS()" title="Trigger Emergency SOS Alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

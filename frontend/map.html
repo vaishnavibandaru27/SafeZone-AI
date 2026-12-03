@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Safety Map - SafeZone AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/security.js"></script>
+</head>
+<body class="bg-light">
+
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="/">
+        <span class="navbar-brand-badge"><i class="bi bi-shield-check"></i></span>
+        <span class="text-dark">Safe<span class="text-primary">Zone</span> AI</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mapNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mapNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house-door me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/map"><i class="bi bi-map me-1"></i>Safety Map</a></li>
+          <li class="nav-item"><a class="nav-link" href="/safelane"><i class="bi bi-signpost-split me-1"></i>SafeLane</a></li>
+          <li class="nav-item"><a class="nav-link" href="/report"><i class="bi bi-flag me-1"></i>Report Incident</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contacts"><i class="bi bi-people me-1"></i>Trusted Contacts</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sos btn-sm px-3" onclick="triggerEmergencySOS()">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i> SOS
+          </button>
+          <ul class="navbar-nav align-items-center" id="navAuthContainer">
+            <!-- auth.js -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main class="container py-4">
+    
+    <div class="row align-items-center mb-3 g-2">
+      <div class="col-md-7">
+        <h2 class="fw-bold mb-0">Geospatial Safety Map</h2>
+        <p class="text-muted small mb-0">Explore historical safety records, risk zones, and incident densities powered by Leaflet & OpenStreetMap.</p>
+      </div>
+      <div class="col-md-5 text-md-end d-flex justify-content-md-end gap-2">
+        <button id="btnRecenterGPS" class="btn btn-primary btn-sm px-3 rounded-pill" onclick="recenterToGPS()">
+          <i class="bi bi-crosshair me-1"></i> Recenter to My GPS
+        </button>
+        <button class="btn btn-outline-secondary btn-sm px-3 rounded-pill" onclick="toggleClickInspectionMode()">
+          <i class="bi bi-cursor-fill me-1"></i> <span id="inspectionModeLabel">Click-to-Inspect Risk</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter & Controls Toolbar -->
+    <div class="card-custom p-3 mb-3">
+      <div class="row g-3 align-items-center">
+        
+        <div class="col-md-3">
+          <label class="form-label small text-muted mb-1">Incident Category</label>
+          <select id="categoryFilter" class="form-select form-select-sm" onchange="applyFilters()">
+            <option value="ALL">All Categories</option>
+            <option value="Eve-teasing / Catcalling">Eve-teasing / Catcalling</option>
+            <option value="Verbal Harassment">Verbal Harassment</option>
+            <option value="Physical Stalking">Physical Stalking</option>
+            <option value="Snatching / Bag Robbery">Snatching / Bag Robbery</option>
+            <option value="Unlit Street / Blind Spot Hazard">Unlit Street / Hazard</option>
+            <option value="Suspicious Loitering / Intimidation">Suspicious Loitering</option>
+            <option value="Attempted Physical Assault">Physical Assault</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label small text-muted mb-1">Severity Level</label>
+          <select id="severityFilter" class="form-select form-select-sm" onchange="applyFilters()">
+            <option value="ALL">All Severities (1 - 4)</option>
+            <option value="1">Level 1 - Low Concern</option>
+            <option value="2">Level 2 - Moderate Concern</option>
+            <option value="3">Level 3 - High Concern</option>
+            <option value="4">Level 4 - Critical Concern</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label small text-muted mb-1">Radius: <strong id="mapRadiusLabel" class="text-primary">5.0 km</strong></label>
+          <input type="range" class="form-range" id="mapRadiusSlider" min="1.0" max="15.0" step="0.5" value="5.0" oninput="changeMapRadius(this.value)">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label small text-muted mb-1">Chennai Reference Areas</label>
+          <select id="mapPresetSelect" class="form-select form-select-sm" onchange="selectMapPreset(this.value)">
+            <option value="">Jump to Chennai Area...</option>
+            <option value="13.0827,80.2707">Chennai Central / Park Town</option>
+            <option value="13.06184,80.25449">Nungambakkam / Valluvar Kottam</option>
+            <option value="13.0418,80.2341">T. Nagar / Panagal Park</option>
+            <option value="13.0067,80.2206">Guindy Transit Interchange</option>
+            <option value="13.0012,80.2565">Adyar / Gandhi Nagar</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Active Map & Quick Info Sidebar -->
+    <div class="row g-3">
+      
+      <!-- Interactive Leaflet Map Container -->
+      <div class="col-lg-9">
+        <div class="card-custom p-2 position-relative">
+          <div id="safetyMap"></div>
+          
+          <!-- Floating Inspection Toast -->
+          <div id="mapInspectionToast" class="position-absolute bottom-0 start-0 m-3 p-3 bg-white rounded-3 shadow-lg border d-none" style="z-index: 1000; max-width: 320px;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong class="text-dark small"><i class="bi bi-geo-alt-fill text-primary me-1"></i>Inspected Location</strong>
+              <button type="button" class="btn-close btn-sm" onclick="document.getElementById('mapInspectionToast').classList.add('d-none')"></button>
+            </div>
+            <div class="small text-muted mb-2" id="inspectedCoordsText">--</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small">AI Risk Score:</span>
+              <span id="inspectedScoreBadge" class="badge bg-warning text-dark">--/100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Legend and Info Panel -->
+      <div class="col-lg-3">
+        <div class="card-custom p-3 h-100 d-flex flex-column justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-3"><i class="bi bi-layers-fill text-primary me-1"></i> Map Legend</h6>
+            
+            <div class="mb-3 pb-2 border-bottom">
+              <span class="small fw-bold text-dark d-block mb-1">Your Location:</span>
+              <div class="d-flex align-items-center gap-2 small text-muted">
+                <span style="display:inline-block; width:14px; height:14px; background:#4f46e5; border-radius:50%; border:2px solid white; box-shadow:0 0 5px #4f46e5;"></span>
+                <span>Active GPS / Inspected Point</span>
+              </div>
+              <div class="d-flex align-items-center gap-2 small text-muted mt-1">
+                <span style="display:inline-block; width:16px; height:8px; border:2px dashed #6366f1; border-radius:4px;"></span>
+                <span>Configured Search Radius</span>
+              </div>
+            </div>
+
+            <div class="mb-3 pb-2 border-bottom">
+              <span class="small fw-bold text-dark d-block mb-1">Incident Pins (Severity):</span>
+              <div class="small mb-1"><span class="legend-color-dot" style="background:#10b981;"></span> Level 1: Low Concern</div>
+              <div class="small mb-1"><span class="legend-color-dot" style="background:#3b82f6;"></span> Level 2: Moderate Concern</div>
+              <div class="small mb-1"><span class="legend-color-dot" style="background:#f59e0b;"></span> Level 3: High Concern</div>
+              <div class="small mb-1"><span class="legend-color-dot" style="background:#ef4444;"></span> Level 4: Critical Concern</div>
+            </div>
+
+            <div class="mb-3">
+              <span class="small fw-bold text-dark d-block mb-1">Municipal Risk Zones:</span>
+              <div class="small mb-1"><span class="legend-color-dot" style="background:rgba(239, 68, 68, 0.4); border:1px solid #ef4444;"></span> High Risk Zone</div>
+              <div class="small mb-1"><span class="legend-color-dot" style="background:rgba(245, 158, 11, 0.4); border:1px solid #f59e0b;"></span> Moderate Risk Zone</div>
+              <div class="small mb-1"><span class="legend-color-dot" style="background:rgba(16, 185, 129, 0.4); border:1px solid #10b981;"></span> Low Risk Zone</div>
+            </div>
+          </div>
+
+          <div class="alert alert-secondary py-2 px-3 small mb-0 text-muted">
+            <i class="bi bi-info-circle me-1"></i> Click any incident marker or risk zone on the map to view historical reports and distance.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Floating Emergency SOS Button -->
+  <button id="globalSosBtn" class="btn btn-sos btn-sos-floating" onclick="triggerEmergencySOS()" title="Trigger Emergency SOS Alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+  </button>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/map.js"></script>
+</body>
+</html>

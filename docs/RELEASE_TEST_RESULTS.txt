@@ -1,0 +1,175 @@
+
+=== test_infrastructure_offline.py ===
+test_cache_and_unknown_risk (test_infrastructure_offline.FacilityTests.test_cache_and_unknown_risk) ... ok
+test_empty_result_not_safe (test_infrastructure_offline.FacilityTests.test_empty_result_not_safe) ... ok
+test_filter_and_sort (test_infrastructure_offline.FacilityTests.test_filter_and_sort) ... ok
+test_invalid_coordinates (test_infrastructure_offline.FacilityTests.test_invalid_coordinates) ... ok
+test_provider_failure (test_infrastructure_offline.FacilityTests.test_provider_failure) ... ok
+test_throttle (test_infrastructure_offline.FacilityTests.test_throttle) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+
+=== test_local_facilities.py ===
+test_corrupt (test_local_facilities.LocalTests.test_corrupt) ... ok
+test_empty (test_local_facilities.LocalTests.test_empty) ... ok
+test_invalid (test_local_facilities.LocalTests.test_invalid) ... ok
+test_missing (test_local_facilities.LocalTests.test_missing) ... ok
+test_radius (test_local_facilities.LocalTests.test_radius) ... ok
+test_search (test_local_facilities.LocalTests.test_search) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.042s
+
+OK
+
+=== test_route_infrastructure.py ===
+test_corrupt (test_local_facilities.LocalTests.test_corrupt) ... ok
+test_empty (test_local_facilities.LocalTests.test_empty) ... ok
+test_invalid (test_local_facilities.LocalTests.test_invalid) ... ok
+test_missing (test_local_facilities.LocalTests.test_missing) ... ok
+test_radius (test_local_facilities.LocalTests.test_radius) ... ok
+test_search (test_local_facilities.LocalTests.test_search) ... ok
+test_corridor (test_route_infrastructure.RouteTests.test_corridor) ... ok
+test_corrupt (test_route_infrastructure.RouteTests.test_corrupt) ... ok
+test_empty (test_route_infrastructure.RouteTests.test_empty) ... ok
+test_invalid (test_route_infrastructure.RouteTests.test_invalid) ... ok
+test_missing (test_route_infrastructure.RouteTests.test_missing) ... ok
+test_no_db (test_route_infrastructure.RouteTests.test_no_db) ... ok
+test_outside (test_route_infrastructure.RouteTests.test_outside) ... ok
+test_radius (test_route_infrastructure.RouteTests.test_radius) ... ok
+test_search (test_route_infrastructure.RouteTests.test_search) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.100s
+
+OK
+
+=== test_route_context.py ===
+test_bad_route (test_route_context.ContextTests.test_bad_route) ... ok
+test_comparison (test_route_context.ContextTests.test_comparison) ... ok
+test_conflicting_lighting (test_route_context.ContextTests.test_conflicting_lighting) ... ok
+test_day_index (test_route_context.ContextTests.test_day_index) ... ok
+test_deficit_values (test_route_context.ContextTests.test_deficit_values) ... ok
+test_empty_area_no_score (test_route_context.ContextTests.test_empty_area_no_score) ... ok
+test_hours (test_route_context.ContextTests.test_hours) ... ok
+test_location_day_and_night (test_route_context.ContextTests.test_location_day_and_night) ... ok
+test_location_invalid_coordinates (test_route_context.ContextTests.test_location_invalid_coordinates) ... ok
+test_location_missing_database (test_route_context.ContextTests.test_location_missing_database) ... ok
+test_location_no_evidence (test_route_context.ContextTests.test_location_no_evidence) ... ok
+test_location_outside_snapshot (test_route_context.ContextTests.test_location_outside_snapshot) ... ok
+test_location_partial_evidence (test_route_context.ContextTests.test_location_partial_evidence) ... ok
+test_mismatched_snapshot (test_route_context.ContextTests.test_mismatched_snapshot) ... ok
+test_missing_snapshot (test_route_context.ContextTests.test_missing_snapshot) ... ok
+test_night_closed (test_route_context.ContextTests.test_night_closed) ... ok
+test_region_guard (test_route_context.ContextTests.test_region_guard) ... ok
+test_samples_and_deficit (test_route_context.ContextTests.test_samples_and_deficit) ... ok
+test_sampling (test_route_context.ContextTests.test_sampling) ... ok
+test_scope_helpers (test_route_context.ContextTests.test_scope_helpers) ... ok
+test_tags (test_route_context.ContextTests.test_tags) ... ok
+test_unknown_hours (test_route_context.ContextTests.test_unknown_hours) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.265s
+
+OK
+
+=== test_public_analytics.py ===
+test_bad_metrics (test_public_analytics.PublicAnalyticsTests.test_bad_metrics) ... ok
+test_benchmark_is_historical_and_inactive (test_public_analytics.PublicAnalyticsTests.test_benchmark_is_historical_and_inactive) ... ok
+test_corrupt_database (test_public_analytics.PublicAnalyticsTests.test_corrupt_database) ... ok
+test_missing_database (test_public_analytics.PublicAnalyticsTests.test_missing_database) ... ok
+test_public_summary_only_expected_keys (test_public_analytics.PublicAnalyticsTests.test_public_summary_only_expected_keys) ... ok
+test_real_counts_and_no_personal_fields (test_public_analytics.PublicAnalyticsTests.test_real_counts_and_no_personal_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK
+
+=== test_release_data.py ===
+test_different_snapshots_rejected (test_release_data.PublicDataTests.test_different_snapshots_rejected) ... ok
+test_path_traversal_rejected (test_release_data.PublicDataTests.test_path_traversal_rejected) ... ok
+test_private_table_rejected (test_release_data.PublicDataTests.test_private_table_rejected) ... ok
+test_roundtrip (test_release_data.PublicDataTests.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.063s
+
+OK
+infrastructure.db: 1 records, integrity ok
+route_context.db: 1 records, integrity ok
+infrastructure.db: 1 records, integrity ok
+route_context.db: 1 records, integrity ok
+Public OSM archive: /tmp/tmpgaga8brd/public/osm-demo.zip 1010 bytes
+infrastructure.db: 1 records, integrity ok
+route_context.db: 1 records, integrity ok
+
+=== test_security_integration.py ===
+test_security_integration (unittest.loader._FailedTest.test_security_integration) ... ERROR
+
+======================================================================
+ERROR: test_security_integration (unittest.loader._FailedTest.test_security_integration)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_security_integration
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/release_work/women_safety/tests/test_security_integration.py", line 5, in <module>
+    from backend import database
+  File "/mnt/data/release_work/women_safety/backend/database.py", line 3, in <module>
+    import pymysql
+ModuleNotFoundError: No module named 'pymysql'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+=== test_public_demo.py ===
+test_public_demo (unittest.loader._FailedTest.test_public_demo) ... ERROR
+
+======================================================================
+ERROR: test_public_demo (unittest.loader._FailedTest.test_public_demo)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_public_demo
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/release_work/women_safety/tests/test_public_demo.py", line 3, in <module>
+    from backend.app import create_app
+  File "/mnt/data/release_work/women_safety/backend/app.py", line 13, in <module>
+    from flask import Flask, send_from_directory, jsonify, session, request, redirect
+ModuleNotFoundError: No module named 'flask'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Failed suites: test_security_integration.py, test_public_demo.py
+test_data_provenance (test_hardening_offline.OfflineHardeningTests.test_data_provenance) ... ok
+test_geometry_distance (test_hardening_offline.OfflineHardeningTests.test_geometry_distance) ... ok
+test_network_failure (test_hardening_offline.OfflineHardeningTests.test_network_failure) ... ok
+test_no_fake_havens (test_hardening_offline.OfflineHardeningTests.test_no_fake_havens) ... ok
+test_provider_missing (test_hardening_offline.OfflineHardeningTests.test_provider_missing) ... ok
+test_road_geometry (test_hardening_offline.OfflineHardeningTests.test_road_geometry) ... ok
+test_unknown_risk (test_hardening_offline.OfflineHardeningTests.test_unknown_risk) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.033s
+
+OK
+
+Python syntax compileall: exit 0. All external frontend JavaScript files: node --check exit 0.
+Total successful offline test executions: 66 (includes repeated inherited tests). Two Flask integration modules failed to import; no tests from those modules executed.
+No live network requests, database migrations, deployment or full browser tests executed during this consolidation.

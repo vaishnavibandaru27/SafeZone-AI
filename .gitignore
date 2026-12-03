@@ -1,0 +1,55 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+.flaskenv
+*.pem
+*.key
+
+# Virtual Environments & Python Caches
+.venv/
+.venv*/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Private User Databases, Logs & Backups
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.bak
+*.log
+private/
+
+# Raw & Large Processed Geographical Datasets (distributed via GitHub Releases)
+datasets/environment/
+datasets/infrastructure/
+datasets/public/*.zip
+*.osm.pbf
+*.tif
+*.tif.gz
+*.zip
+*.xlsx
+
+# ML Binary Artifacts (metrics.json retained for historical benchmark reference)
+ml/saved_model/*.joblib
+ml/saved_model/*.pkl
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
+.idea/

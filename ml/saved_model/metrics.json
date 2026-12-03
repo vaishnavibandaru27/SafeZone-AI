@@ -1,0 +1,51 @@
+{
+    "dataset_size": 2000,
+    "feature_count": 11,
+    "feature_names": [
+        "nearby_incident_count",
+        "incident_density",
+        "avg_severity",
+        "high_severity_count",
+        "immediate_proximity_1km_count",
+        "min_distance_km",
+        "recent_incident_count",
+        "hour_of_day",
+        "day_of_week",
+        "is_night",
+        "is_weekend"
+    ],
+    "selected_model": "Decision Tree",
+    "models_evaluated": [
+        {
+            "algorithm": "Logistic Regression",
+            "accuracy": 0.98,
+            "precision": 1.0,
+            "recall": 0.9758,
+            "f1_score": 0.9877,
+            "composite_score": 0.9805,
+            "is_scaled": true,
+            "is_selected": false
+        },
+        {
+            "algorithm": "Decision Tree",
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "composite_score": 1.0,
+            "is_scaled": false,
+            "is_selected": true
+        },
+        {
+            "algorithm": "Random Forest",
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "composite_score": 1.0,
+            "is_scaled": false,
+            "is_selected": false
+        }
+    ],
+    "evaluation_criteria": "Recall-Prioritized Composite Score (0.6 * Recall + 0.4 * F1-score)"
+}
